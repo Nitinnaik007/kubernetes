@@ -1,0 +1,21 @@
+kind: ServiceAccount
+apiVersion: v1
+metadata:
+  name: admin-user
+  namespace: kubernetes-dashboard
+
+---
+
+kind: ClusterRoleBinding                         # role is already created so the only work is to bind it
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: admin-user-binding
+  namespace: kubernetes-dashboard
+subjects:
+- kind: ServiceAccount
+  name: admin-user
+  namespace: kubernetes-dashboard
+roleRef:                                           # role u going to attach
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole                                 # from git hub . created role by kubernetes
+  name: cluster-admin
