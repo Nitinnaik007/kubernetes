@@ -1,0 +1,9 @@
+kind: Role
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: apache-manager
+  namespace: appache          # role runs in namespace level
+rules:                       # rules
+  - apiGroups: ["*"]           # * means all --> "" "apps" "rbac.authorization.k8s.io/v1",etcc.  "" means v1
+    resources: ["deployments","pods","services"]  #what and all permissions you want to give
+    verbs: ["get","apply","watch","create","patch"]  # thease all verbs can use like get service, delete service, create service , like that

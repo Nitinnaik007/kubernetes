@@ -1,0 +1,13 @@
+kind: RoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: apache-manager-rolebinding
+  namespace: appache
+subjects:                  # what and all are involved
+- kind: User             # kind user involved
+  name: apache-user     # user name
+  apiGroup: rbac.authorization.k8s.io         # api group name
+roleRef:                                        #which role u want to give to apache user
+  kind: Role                                    
+  name: apache-manager                       # role name
+  apiGroup: rbac.authorization.k8s.io
